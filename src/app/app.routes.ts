@@ -1,32 +1,44 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './guards/auth-guard';
-import { usuarioResolver } from './resolvers/usuario-resolver';
+import { authGuard } from './core/auth.guard';
+import { usuarioResolver } from './core/usuario.resolver';
 
 export const routes: Routes = [
+  { path: '', loadComponent: () => import('./pages/inicio/inicio').then((m) => m.Inicio) },
   {
-    path: '',
-    loadComponent: () => import('./pages/home/home').then(m => m.Home)
+    path: 'trilha',
+    title: 'Trilha',
+    loadComponent: () => import('./pages/trilha/trilha').then((m) => m.Trilha),
+  },
+  // Endereço antigo da trilha
+  { path: 'tarefas', redirectTo: 'trilha' },
+  {
+    path: 'diario',
+    title: 'Diário de bordo',
+    loadComponent: () => import('./pages/diario/diario').then((m) => m.Diario),
   },
   {
-    path: 'tarefas',
-    loadComponent: () => import('./pages/tarefas/tarefas').then(m => m.Tarefas)
+    path: 'sobre',
+    title: 'Sobre',
+    // O resolver busca o perfil do GitHub ANTES de a página abrir
+    resolve: { usuario: usuarioResolver },
+    loadComponent: () => import('./pages/sobre/sobre').then((m) => m.Sobre),
   },
-{
-  path: 'sobre',
-  loadComponent: () => import('./pages/sobre/sobre').then(m => m.Sobre),
-  resolve: { usuario: usuarioResolver }
-},
   {
     path: 'login',
-    loadComponent: () => import('./pages/login/login').then(m => m.Login)
+    title: 'Entrar',
+    loadComponent: () => import('./pages/login/login').then((m) => m.Login),
   },
   {
     path: 'perfil',
-    loadComponent: () => import('./pages/perfil/perfil').then(m => m.Perfil),
-    canActivate: [authGuard]
+    title: 'Perfil',
+    // Sem sessão, o guard manda para /login
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/perfil/perfil').then((m) => m.Perfil),
   },
   {
-    path: 'diario',
-    loadComponent: () => import('./pages/diario/diario').then(m => m.Diario)
-  }
-]
+    path: '**',
+    title: 'Página não encontrada',
+    loadComponent: () =>
+      import('./pages/nao-encontrada/nao-encontrada').then((m) => m.NaoEncontrada),
+  },
+];

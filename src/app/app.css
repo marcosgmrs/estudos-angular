@@ -1,35 +1,227 @@
-nav {
+:host {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 16px 32px;
-  background-color: var(--cor-fundo-card);
-  border-bottom: 1px solid var(--cor-borda);
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* "Pular para o conteúdo": invisível até receber foco pelo teclado (Tab) */
+.pular {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 300;
+  padding: 10px 16px;
+  border-radius: var(--raio);
+  background: var(--cor-destaque-fundo);
+  color: var(--cor-sobre-destaque);
+  font-size: 14px;
+  font-weight: 600;
+  transition: top 0.15s;
+}
+
+.pular:focus {
+  top: 12px;
+}
+
+.cabecalho {
   position: sticky;
   top: 0;
   z-index: 100;
+  border-bottom: 1px solid var(--cor-borda);
+  background: var(--cor-fundo-nav);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
-nav a {
-  padding: 8px 16px;
+.linha {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-height: 64px;
+}
+
+/* Wordmark: "estudos~angular". O til é a assinatura (o ponto do marc·os, o cursor do
+   vibecoding, a barra do aprenda/angular): no terminal, ~ é a pasta pessoal, o "meu". */
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cor-texto);
+  text-decoration: none;
+}
+
+.marca img {
+  border-radius: 6px;
+}
+
+.nome {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.til-marca {
+  display: inline-block;
+  margin: 0 0.04em;
+  color: var(--cor-destaque);
+  font-weight: 700;
+  transition: transform 0.2s;
+}
+
+.marca:hover {
+  text-decoration: none;
+}
+
+.marca:hover .til-marca {
+  transform: translateY(-2px);
+}
+
+.nav {
+  display: flex;
+  gap: 28px;
+}
+
+.nav a {
+  position: relative;
+  padding: 6px 0;
+  color: var(--cor-texto-secundario);
+  font-size: 15px;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.nav a:hover,
+.nav a.ativo {
+  color: var(--cor-texto);
+}
+
+.nav a.ativo::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--cor-destaque-fundo);
+}
+
+.acoes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.buscar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  margin-right: 8px;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--cor-borda-forte);
   border-radius: var(--raio);
+  background: var(--cor-fundo-card);
   color: var(--cor-texto-secundario);
   font-size: 14px;
-  font-weight: 500;
-  transition: all 0.2s;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
 }
 
-nav a:hover {
+.buscar:hover {
+  border-color: var(--cor-destaque-borda);
   color: var(--cor-texto);
-  background-color: var(--cor-fundo-hover);
 }
 
-nav a.active {
-  color: var(--cor-primaria);
+.buscar-texto {
+  min-width: 80px;
+  text-align: left;
+}
+
+.icone-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--raio);
+  background: none;
+  color: var(--cor-texto-secundario);
+}
+
+.icone-btn:hover {
+  color: var(--cor-destaque);
 }
 
 .conteudo {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 40px 24px;
+  flex: 1;
+  padding-bottom: 96px;
+}
+
+/* O <main> recebe foco pelo "Pular para o conteúdo"; não precisa de contorno */
+.conteudo:focus {
+  outline: none;
+}
+
+.rodape {
+  border-top: 1px solid var(--cor-borda);
+  font-size: 14px;
+  color: var(--cor-texto-secundario);
+}
+
+.rodape-linha {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+
+/* Link no meio do texto: sublinhado, para não depender só da cor */
+.rodape-linha p:first-child a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rodape-links {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.rodape-links code {
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .linha {
+    flex-wrap: wrap;
+    gap: 0 16px;
+    padding-top: 10px;
+  }
+
+  /* No celular a navegação vira uma segunda linha, rolável se faltar espaço */
+  .nav {
+    order: 3;
+    width: 100%;
+    gap: 24px;
+    overflow-x: auto;
+    padding: 6px 0 8px;
+  }
+
+  .buscar {
+    margin-right: 0;
+    padding: 0 10px;
+  }
+
+  .buscar-texto,
+  .buscar kbd {
+    display: none;
+  }
 }

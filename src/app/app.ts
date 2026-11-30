@@ -1,20 +1,24 @@
-import { Component, signal, effect, ChangeDetectionStrategy } from '@angular/core';
-import { RouterLink, RouterOutlet, RouterLinkActive, NavigationEnd, Router } from '@angular/router';
-import { filter } from 'rxjs/operators';
+import { Component, inject } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { SITE } from './site.config';
+import { SessaoService } from './core/sessao.service';
+import { TemaService } from './core/tema.service';
+import { Acessibilidade } from './layout/acessibilidade/acessibilidade';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterLink, RouterOutlet, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Acessibilidade],
   templateUrl: './app.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.css',
 })
 export class App {
-  estaLogado = signal(false);
+  protected readonly site = SITE;
+  protected readonly tema = inject(TemaService);
+  protected readonly sessao = inject(SessaoService);
 
-  constructor(private router: Router) {
-    this.router.events.pipe(filter((evento) => evento instanceof NavigationEnd)).subscribe(() => {
-      this.estaLogado.set(localStorage.getItem('logado') === 'true');
-    });
+  // Com <base href="/">, um href="#conteudo" levaria para a home; então o foco vai direto pro <main>
+  protected pularParaConteudo(evento: Event) {
+    evento.preventDefault();
+    document.getElementById('conteudo')?.focus();
   }
 }

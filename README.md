@@ -1,60 +1,53 @@
-# MeuAppAngular
+<div align="center">
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.1.
+<a href="https://meu-app-angular.os.eti.br">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/marca/banner-claro.png">
+    <img src="docs/marca/banner-escuro.png" alt="estudos~angular — onde eu aprendi Angular, um experimento por vez" width="100%">
+  </picture>
+</a>
 
-## Development server
+<br><br>
 
-To start a local development server, run:
+<a href="https://meu-app-angular.os.eti.br"><img src="https://img.shields.io/badge/meu--app--angular.os.eti.br-0a0a0a?style=for-the-badge&logo=angular&logoColor=2dd4bf" alt="Site"/></a>
+<a href="https://github.com/marcosgmrs/estudos-angular/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/marcosgmrs/estudos-angular/ci.yml?style=for-the-badge&label=CI&labelColor=0a0a0a&color=2dd4bf" alt="CI"/></a>
+<a href="https://marc.os.eti.br"><img src="https://img.shields.io/badge/feito_por-marc.os-0a0a0a?style=for-the-badge&labelColor=0a0a0a&color=c8b560" alt="marc.os"/></a>
 
-```bash
-ng serve
-```
+</div>
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## O que é
 
-## Code scaffolding
+O laboratório onde eu aprendi Angular, a partir de março de 2026, sabendo só HTML e CSS.
+**Cada página demonstra uma técnica** e diz onde ela está no código:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Página | Técnica |
+|---|---|
+| [Trilha](https://meu-app-angular.os.eti.br/trilha) | `signal()` + `computed()` |
+| [Diário](https://meu-app-angular.os.eti.br/diario) | `@for` com `track`, dados estáticos |
+| [Sobre](https://meu-app-angular.os.eti.br/sobre) | `ResolveFn` + `withComponentInputBinding()` + HttpClient |
+| [Entrar](https://meu-app-angular.os.eti.br/login) | formulário reativo acessível |
+| [Perfil](https://meu-app-angular.os.eti.br/perfil) | `CanActivateFn` + `HttpInterceptorFn` + RxJS (`debounceTime`) + `toSignal()` |
 
-```bash
-ng generate component component-name
-```
+O **diário de bordo** guarda a conversa real das aulas. A **trilha** mostra cada tópico e onde
+ele foi aplicado depois: a Intranet SEDSODH, o OPI-RJ, a OPI API e o portfólio. O curso que
+nasceu daqui é o [Aprenda Angular](https://aprenda-angular.os.eti.br).
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+> O login é de mentirinha (não há servidor): serve para estudar guard e interceptor. O
+> interceptor nunca manda o token para terceiros, como a API do GitHub.
 
-```bash
-ng generate --help
-```
+## Stack
 
-## Building
+**Angular 22** (standalone, signals, sem zone.js) · RxJS · CSS puro · **Vitest** ·
+**Vercel** (com CSP) · **GitHub Actions**. Tema claro/escuro, tamanho do texto e alto contraste,
+da família visual [marc·os](https://marc.os.eti.br) ([`docs/IDENTIDADE.md`](docs/IDENTIDADE.md)).
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+## Rodando
 
 ```bash
-ng e2e
+npm install
+npm start          # http://localhost:4200
+npm test           # guard, interceptor e contrato dos dados
+npx ng build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-# meu-app-angular
+Histórico das aulas e briefing original: [`docs/PROGRESSO.md`](docs/PROGRESSO.md).

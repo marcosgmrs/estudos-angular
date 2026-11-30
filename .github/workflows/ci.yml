@@ -1,6 +1,6 @@
 # Rede de segurança: build e testes a cada push/PR (mesma ideia do CI da OPI API
-# e do portfólio). Os testes incluem o "contrato" do conteúdo (aulas, ferramentas,
-# glossário) e o middleware. Se algo quebrar, o GitHub avisa antes de a Vercel publicar.
+# e do portfólio). Os testes incluem o "contrato" dos dados. Se algo quebrar, o GitHub
+# avisa antes de a Vercel publicar.
 
 name: CI
 

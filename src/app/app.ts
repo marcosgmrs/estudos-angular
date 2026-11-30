@@ -1,4 +1,4 @@
-import { Component, signal, effect } from '@angular/core';
+import { Component, signal, effect, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink, RouterOutlet, RouterLinkActive, NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
 
@@ -6,16 +6,15 @@ import { filter } from 'rxjs/operators';
   selector: 'app-root',
   imports: [RouterLink, RouterOutlet, RouterLinkActive],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './app.css',
 })
 export class App {
-  estaLogado = signal(false)
+  estaLogado = signal(false);
 
   constructor(private router: Router) {
-    this.router.events.pipe(
-      filter(evento => evento instanceof NavigationEnd)
-    ).subscribe(() => {
-      this.estaLogado.set(localStorage.getItem('logado') === 'true')
-    })
+    this.router.events.pipe(filter((evento) => evento instanceof NavigationEnd)).subscribe(() => {
+      this.estaLogado.set(localStorage.getItem('logado') === 'true');
+    });
   }
 }

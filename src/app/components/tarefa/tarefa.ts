@@ -1,11 +1,12 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-tarefa',
   imports: [],
   templateUrl: './tarefa.html',
-  styleUrl: './tarefa.css'
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './tarefa.css',
 })
 export class Tarefa {
-  @Input() tarefa!: { nome: string, responsavel: string, concluida: boolean }
+  @Input() tarefa!: { nome: string; responsavel: string; concluida: boolean };
 }
